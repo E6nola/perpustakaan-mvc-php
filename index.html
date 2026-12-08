@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perpustakaan MVC — Live Circulation Demo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f172a'/><text x='16' y='21' font-size='14' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>PM</text></svg>">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PM</div>
+        <div>
+          <div class="brand-title">Perpustakaan MVC <span class="badge-demo">Live Demo</span></div>
+          <div class="brand-sub">Simulasi Sirkulasi &amp; Katalog Pustaka · Mirroring PHP 8 MVC (<code>BookController</code> / <code>Book</code>)</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-secondary" id="btnResetDemo" title="Kembalikan data awal">Reset Demo</button>
+        <button type="button" class="btn btn-primary" id="btnAddBook">+ Tambah Buku</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- KPI Row -->
+    <section class="kpi-grid" aria-label="Ringkasan Sirkulasi">
+      <article class="kpi-card">
+        <div class="kpi-label">Total Judul Koleksi</div>
+        <div class="kpi-value" id="kpiTitles">0</div>
+        <div class="kpi-meta" id="kpiAvailableTitles">0 judul tersedia</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Total Eksemplar (Stok)</div>
+        <div class="kpi-value" id="kpiTotalStock">0</div>
+        <div class="kpi-meta">Siap disirkulasikan</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Sedang Dipinjam</div>
+        <div class="kpi-value" id="kpiActiveLoans">0</div>
+        <div class="kpi-meta" id="kpiOverdueCount">0 terlambat</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Akumulasi Denda Berjalan</div>
+        <div class="kpi-value kpi-money" id="kpiTotalFine">Rp 0</div>
+        <div class="kpi-meta">Tarif Rp <span id="kpiTariffLabel">2.000</span> / hari</div>
+      </article>
+    </section>
+
+    <!-- Analytics + Fine Calculator Strip -->
+    <section class="analytics-grid">
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Grafik Aktivitas Sirkulasi Mingguan</h2>
+            <p class="panel-desc">Tren peminjaman vs pengembalian 7 hari terakhir (sinkron dengan transaksi aktif)</p>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><i class="dot dot-borrow"></i>Pinjam</span>
+            <span class="legend-item"><i class="dot dot-return"></i>Kembali</span>
+          </div>
+        </div>
+        <div class="svg-wrap" id="loanChartContainer"></div>
+      </article>
+
+      <article class="panel fine-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Kalkulator Denda Keterlambatan</h2>
+            <p class="panel-desc">Hitung estimasi denda otomatis per hari keterlambatan</p>
+          </div>
+        </div>
+        <div class="fine-form">
+          <div class="field-row">
+            <label for="calcTariff">Tarif Denda / Hari (Rp)</label>
+            <input type="number" id="calcTariff" min="500" step="500" value="2000">
+          </div>
+          <div class="field-row-2">
+            <div class="field-row">
+              <label for="calcDueDate">Jatuh Tempo</label>
+              <input type="date" id="calcDueDate">
+            </div>
+            <div class="field-row">
+              <label for="calcReturnDate">Tanggal Kembali</label>
+              <input type="date" id="calcReturnDate">
+            </div>
+          </div>
+          <div class="fine-result-box" id="fineCalcResult">
+            <div>
+              <span class="fine-days" id="fineCalcDays">0 hari terlambat</span>
+              <span class="fine-note" id="fineCalcNote">Dikembalikan tepat waktu</span>
+            </div>
+            <strong class="fine-amount" id="fineCalcAmount">Rp 0</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" aria-label="Modul Perpustakaan">
+      <button type="button" class="tab-btn active" data-tab="catalog">Katalog Buku (<span id="tabCatalogCount">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="loans">Peminjaman Aktif (<span id="tabLoansCount">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="members">Direktori Anggota (<span id="tabMembersCount">0</span>)</button>
+    </nav>
+
+    <!-- Tab 1: Catalog -->
+    <section class="tab-panel active" id="panel-catalog">
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="catalogSearch" placeholder="Cari ISBN, judul buku, pengarang, atau kode rak (mis. RAK-A01)...">
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter ketersediaan">
+          <button type="button" class="pill active" data-filter="all">Semua</button>
+          <button type="button" class="pill" data-filter="available">Tersedia</button>
+          <button type="button" class="pill" data-filter="borrowed">Dipinjam</button>
+          <button type="button" class="pill" data-filter="overdue">Terlambat</button>
+        </div>
+      </div>
+
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+
+    <!-- Tab 2: Active Loans & History -->
+    <section class="tab-panel" id="panel-loans">
+      <div class="panel table-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Daftar Transaksi Peminjaman</h2>
+            <p class="panel-desc">Kelola pengembalian buku dan verifikasi denda keterlambatan secara langsung</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kode Pinjam</th>
+                <th>Buku</th>
+                <th>Peminjam</th>
+                <th>Tgl Pinjam</th>
+                <th>Jatuh Tempo</th>
+                <th>Status</th>
+                <th>Denda</th>
+                <th class="text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="loansTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Members Directory -->
+    <section class="tab-panel" id="panel-members">
+      <div class="panel table-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Direktori Anggota Aktif</h2>
+            <p class="panel-desc">Daftar anggota mahasiswa &amp; dosen yang terdaftar dalam sistem sirkulasi</p>
+          </div>
+          <input type="search" id="memberSearch" class="member-search-input" placeholder="Cari nama atau NIM anggota...">
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID Anggota / NIM</th>
+                <th>Nama Lengkap</th>
+                <th>Program Studi</th>
+                <th>Status</th>
+                <th>Pinjaman Aktif</th>
+                <th>Estimasi Denda</th>
+              </tr>
+            </thead>
+            <tbody id="membersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Arsitektur Asli: PHP 8 Native MVC (<code>config/</code>, <code>controllers/</code>, <code>models/</code>, <code>views/</code>, <code>database.sql</code>)</span>
+      <span>Data demo tersimpan lokal di <code>localStorage</code></span>
+    </div>
+  </footer>
+
+  <!-- Borrow Modal -->
+  <div class="modal-backdrop" id="borrowModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="borrowModalTitle">
+      <div class="modal-head">
+        <h3 id="borrowModalTitle">Pinjam Buku</h3>
+        <button type="button" class="icon-close" data-close-modal="borrowModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="borrowForm" class="modal-body">
+        <input type="hidden" id="borrowBookId">
+        <div class="selected-book-summary" id="borrowBookSummary"></div>
+        <div class="field-row">
+          <label for="borrowMember">Pilih Anggota Peminjam</label>
+          <select id="borrowMember" required></select>
+        </div>
+        <div class="field-row-2">
+          <div class="field-row">
+            <label for="borrowDate">Tanggal Pinjam</label>
+            <input type="date" id="borrowDate" required>
+          </div>
+          <div class="field-row">
+            <label for="borrowDuration">Durasi Pinjam (Hari)</label>
+            <select id="borrowDuration">
+              <option value="7">7 Hari (Reguler)</option>
+              <option value="14">14 Hari (Riset / Skripsi)</option>
+              <option value="3">3 Hari (Referensi Singkat)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="borrowModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Konfirmasi Peminjaman</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Return Modal -->
+  <div class="modal-backdrop" id="returnModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="returnModalTitle">
+      <div class="modal-head">
+        <h3 id="returnModalTitle">Pengembalian Buku</h3>
+        <button type="button" class="icon-close" data-close-modal="returnModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="returnForm" class="modal-body">
+        <input type="hidden" id="returnLoanId">
+        <div class="selected-book-summary" id="returnSummary"></div>
+        <div class="field-row">
+          <label for="returnActualDate">Tanggal Pengembalian</label>
+          <input type="date" id="returnActualDate" required>
+        </div>
+        <div class="fine-result-box" id="returnFinePreview"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="returnModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Selesaikan Pengembalian</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Book Modal -->
+  <div class="modal-backdrop" id="addBookModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addBookModalTitle">
+      <div class="modal-head">
+        <h3 id="addBookModalTitle">Tambah Koleksi Buku Baru</h3>
+        <button type="button" class="icon-close" data-close-modal="addBookModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="addBookForm" class="modal-body">
+        <div class="field-row">
+          <label for="newTitle">Judul Buku</label>
+          <input type="text" id="newTitle" required placeholder="Contoh: Rekayasa Perangkat Lunak Modern">
+        </div>
+        <div class="field-row-2">
+          <div class="field-row">
+            <label for="newAuthor">Pengarang</label>
+            <input type="text" id="newAuthor" required placeholder="Nama pengarang">
+          </div>
+          <div class="field-row">
+            <label for="newIsbn">ISBN</label>
+            <input type="text" id="newIsbn" required placeholder="978-602-XXXX-XX-X">
+          </div>
+        </div>
+        <div class="field-row-3">
+          <div class="field-row">
+            <label for="newShelf">Kode Rak</label>
+            <input type="text" id="newShelf" required placeholder="RAK-A04">
+          </div>
+          <div class="field-row">
+            <label for="newYear">Tahun</label>
+            <input type="number" id="newYear" min="1980" max="2030" value="2025" required>
+          </div>
+          <div class="field-row">
+            <label for="newStock">Stok</label>
+            <input type="number" id="newStock" min="1" max="99" value="3" required>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="addBookModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Buku</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="demo.js"></script>
+</body>
+</html>
