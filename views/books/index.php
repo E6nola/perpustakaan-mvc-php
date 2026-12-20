@@ -1,116 +1,107 @@
-<section class="hero-panel mb-4">
-    <div class="row align-items-center g-4">
-        <div class="col-lg-8">
-            <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-3"><?= is_admin() ? 'Dashboard Admin' : 'Dashboard Peminjaman' ?></span>
-            <h1 class="display-6 fw-bold mb-2">Inventaris Buku Perpustakaan</h1>
-            <p class="text-secondary mb-1"><?= is_admin() ? 'Kelola koleksi buku, pantau stok, dan simpan sampul buku dalam tampilan yang rapi dan responsif.' : 'Lihat ketersediaan buku dan pinjam buku yang masih tersedia.' ?></p>
-            <p class="text-secondary small mb-0">A12.2024.07163 &nbsp;&middot;&nbsp; Muhammad Sultan Hafidz Herawan</p>
-        </div>
-        <?php if (is_admin()): ?>
-        <div class="col-lg-4 text-lg-end">
-            <a href="index.php?route=books.create" class="btn btn-info btn-lg btn-soft fw-semibold">
-                <i class="bi bi-plus-circle me-2"></i>Tambah Buku
-            </a>
-        </div>
-        <?php endif; ?>
+<section class="sn-php-head">
+    <div>
+        <h1 class="sn-php-h1">Inventaris Buku Perpustakaan</h1>
+        <p class="sn-php-sub"><?= is_admin() ? 'Kelola koleksi buku, pantau ketersediaan eksemplar, dan perbarui sampul katalog.' : 'Periksa ketersediaan koleksi dan catat peminjaman buku secara langsung.' ?></p>
     </div>
+    <?php if (is_admin()): ?>
+        <a href="index.php?route=books.create" class="sn-btn sn-btn-solar">
+            Tambah Buku <span aria-hidden="true">&#8599;</span>
+        </a>
+    <?php endif; ?>
 </section>
 
-<section class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="stat-card p-4 h-100">
-            <div class="text-secondary text-uppercase small fw-semibold mb-2">Total Buku</div>
-            <div class="display-6 fw-bold"><?= e((string) $totalBooks) ?></div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="stat-card p-4 h-100">
-            <div class="text-secondary text-uppercase small fw-semibold mb-2">Total Stok</div>
-            <div class="display-6 fw-bold"><?= e((string) $totalStock) ?></div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="stat-card p-4 h-100">
-            <div class="text-secondary text-uppercase small fw-semibold mb-2">Status Tersedia</div>
-            <div class="display-6 fw-bold"><?= e((string) $availableBooks) ?></div>
-        </div>
-    </div>
-</section>
-
-<section class="table-dark-shell p-3 p-lg-4">
-    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3">
+<section class="sn-php-stats" aria-label="Ringkasan inventaris">
+    <div class="sn-php-hero-stat">
+        <span class="sn-vertical-rl" style="font-size:11px;letter-spacing:0.14em;color:#636560;align-self:center;" aria-hidden="true">KOLEKSI · <?= e(date('Y')) ?></span>
         <div>
-            <h2 class="h4 mb-1">Daftar Buku</h2>
-            <p class="text-secondary mb-0"><?= is_admin() ? 'Data judul, pengarang, tahun, stok, status, dan sampul buku.' : 'Cek stok buku yang tersedia lalu pinjam jika masih ada.' ?></p>
+            <div style="display:flex;align-items:stretch;gap:10px;">
+                <span class="sn-php-focal-num sn-tabular"><?= e((string) $totalStock) ?></span>
+                <span class="sn-php-focal-tag sn-vertical-rl sn-tabular"><?= e((string) $availableBooks) ?> TERSEDIA</span>
+            </div>
+            <div class="sn-php-metric-label" style="margin-top:8px;">Total Stok Eksemplar</div>
         </div>
     </div>
+
+    <div class="sn-php-open-metrics">
+        <div class="sn-php-metric">
+            <div class="sn-php-metric-label">Total Judul Buku</div>
+            <div class="sn-php-metric-val sn-tabular"><?= e((string) $totalBooks) ?></div>
+        </div>
+        <div class="sn-php-metric">
+            <div class="sn-php-metric-label">Status Tersedia</div>
+            <div class="sn-php-metric-val sn-tabular"><?= e((string) $availableBooks) ?></div>
+        </div>
+    </div>
+</section>
+
+<section aria-label="Daftar koleksi buku">
+    <h2 class="sn-php-section-h2">Daftar Koleksi Buku</h2>
+    <p class="sn-php-sub"><?= is_admin() ? 'Data judul, pengarang, tahun terbit, stok, status sirkulasi, dan sampul monograph.' : 'Pilih koleksi berstatus tersedia untuk mengajukan peminjaman.' ?></p>
 
     <?php if (empty($books)): ?>
-        <div class="empty-panel">
-            Belum ada data buku. Klik tombol "Tambah Buku" untuk menambahkan data pertama.
+        <div class="sn-php-empty">
+            Belum ada data buku tercatat. Klik tombol Tambah Buku untuk mulai mengisi katalog.
         </div>
     <?php else: ?>
-        <div class="table-responsive">
-            <table class="table table-dark align-middle">
+        <div class="sn-php-table-wrap">
+            <table class="sn-php-table">
                 <thead>
-                    <tr class="text-secondary">
+                    <tr>
                         <th>Sampul</th>
                         <th>Judul Buku</th>
                         <th>Pengarang</th>
-                        <th>Tahun Terbit</th>
+                        <th>Tahun</th>
                         <th>Stok</th>
                         <th>Status</th>
-                        <th class="text-end">Aksi</th>
+                        <th class="is-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($books as $book): ?>
-                        <tr class="book-card">
+                        <tr>
                             <td>
                                 <?php if (!empty($book['thumbpath'])): ?>
-                                    <img src="<?= e($book['thumbpath']) ?>" alt="<?= e($book['judul']) ?>" class="book-cover">
+                                    <img src="<?= e($book['thumbpath']) ?>" alt="Sampul <?= e($book['judul']) ?>" class="sn-php-cover" width="64" height="86">
                                 <?php else: ?>
-                                    <div class="book-cover d-flex align-items-center justify-content-center text-secondary">
-                                        <i class="bi bi-book"></i>
-                                    </div>
+                                    <div class="sn-php-cover-empty">Buku</div>
                                 <?php endif; ?>
                             </td>
                             <td>
-                                <div class="fw-semibold"><?= e($book['judul']) ?></div>
-                                <div class="text-secondary small">Ditambahkan <?= e(date('d M Y', strtotime($book['created_at']))) ?></div>
+                                <strong><?= e($book['judul']) ?></strong>
+                                <div class="sn-field-hint sn-tabular">Ditambahkan <?= e(date('d M Y', strtotime($book['created_at']))) ?></div>
                             </td>
                             <td><?= e($book['pengarang']) ?></td>
-                            <td><?= e((string) $book['tahun']) ?></td>
-                            <td><?= e((string) $book['stok']) ?></td>
+                            <td class="sn-tabular"><?= e((string) $book['tahun']) ?></td>
+                            <td class="sn-tabular"><?= e((string) $book['stok']) ?></td>
                             <td>
-                                <?php $statusClass = $book['status'] === 'Tersedia' ? 'status-tersedia' : 'status-dipinjam'; ?>
-                                <span class="status-badge <?= e($statusClass) ?>">
-                                    <?= $book['status'] === 'Tersedia' ? '&#10004;' : '&#10006;' ?>
+                                <?php $isAvail = $book['status'] === 'Tersedia'; ?>
+                                <span class="sn-php-status">
+                                    <span class="sn-dot <?= $isAvail ? 'sn-dot-nominal' : 'sn-dot-active' ?>" aria-hidden="true"></span>
                                     <?= e($book['status']) ?>
                                 </span>
                                 <?php if (!empty($book['dipinjam_oleh'])): ?>
-                                    <div class="text-secondary small mt-2">Terakhir dipinjam: <?= e($book['dipinjam_oleh']) ?></div>
+                                    <div class="sn-field-hint">Terakhir dipinjam: <?= e($book['dipinjam_oleh']) ?></div>
                                 <?php endif; ?>
                             </td>
-                            <td class="text-end">
-                                <div class="d-flex justify-content-end gap-2">
+                            <td class="is-right">
+                                <div style="display:inline-flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
                                     <?php if (is_admin()): ?>
-                                    <a href="index.php?route=books.edit&id=<?= e((string) $book['id']) ?>" class="btn btn-outline-info btn-sm btn-soft">
-                                        Edit
-                                    </a>
-                                    <form method="POST" action="index.php?route=books.delete" onsubmit="return confirm('Yakin ingin menghapus?');" class="d-inline">
-                                        <?= csrf_input() ?>
-                                        <input type="hidden" name="id" value="<?= e((string) $book['id']) ?>">
-                                        <button type="submit" class="btn btn-outline-danger btn-sm btn-soft">Hapus</button>
-                                    </form>
+                                        <a href="index.php?route=books.edit&id=<?= e((string) $book['id']) ?>" class="sn-btn sn-btn-hairline sn-btn-sm">
+                                            Edit
+                                        </a>
+                                        <form method="POST" action="index.php?route=books.delete" onsubmit="return confirm('Yakin ingin menghapus data buku ini?');" style="margin:0;">
+                                            <?= csrf_input() ?>
+                                            <input type="hidden" name="id" value="<?= e((string) $book['id']) ?>">
+                                            <button type="submit" class="sn-btn sn-btn-danger sn-btn-sm">Hapus</button>
+                                        </form>
                                     <?php else: ?>
-                                    <form method="POST" action="index.php?route=books.borrow" class="d-inline">
-                                        <?= csrf_input() ?>
-                                        <input type="hidden" name="id" value="<?= e((string) $book['id']) ?>">
-                                        <button type="submit" class="btn btn-outline-success btn-sm btn-soft" <?= (int) $book['stok'] <= 0 ? 'disabled' : '' ?>>
-                                            Pinjam
-                                        </button>
-                                    </form>
+                                        <form method="POST" action="index.php?route=books.borrow" style="margin:0;">
+                                            <?= csrf_input() ?>
+                                            <input type="hidden" name="id" value="<?= e((string) $book['id']) ?>">
+                                            <button type="submit" class="sn-btn sn-btn-ink sn-btn-sm" <?= (int) $book['stok'] <= 0 ? 'disabled' : '' ?>>
+                                                Pinjam
+                                            </button>
+                                        </form>
                                     <?php endif; ?>
                                 </div>
                             </td>
@@ -121,18 +112,18 @@
         </div>
 
         <?php if (($totalPages ?? 1) > 1): ?>
-            <nav class="mt-4" aria-label="Pagination buku">
-                <ul class="pagination justify-content-center mb-0">
-                    <li class="page-item <?= $currentPage <= 1 ? 'disabled' : '' ?>">
-                        <a class="page-link" href="index.php?route=books.index&page=<?= max(1, $currentPage - 1) ?>">Sebelumnya</a>
+            <nav aria-label="Pagination buku">
+                <ul class="sn-php-pagination">
+                    <li class="sn-page-item <?= $currentPage <= 1 ? 'is-disabled' : '' ?>">
+                        <a class="sn-page-link" href="index.php?route=books.index&page=<?= max(1, $currentPage - 1) ?>">Sebelumnya</a>
                     </li>
                     <?php for ($page = 1; $page <= $totalPages; $page++): ?>
-                        <li class="page-item <?= $page === $currentPage ? 'active' : '' ?>">
-                            <a class="page-link" href="index.php?route=books.index&page=<?= $page ?>"><?= $page ?></a>
+                        <li class="sn-page-item <?= $page === $currentPage ? 'is-active' : '' ?>">
+                            <a class="sn-page-link sn-tabular" href="index.php?route=books.index&page=<?= $page ?>"><?= $page ?></a>
                         </li>
                     <?php endfor; ?>
-                    <li class="page-item <?= $currentPage >= $totalPages ? 'disabled' : '' ?>">
-                        <a class="page-link" href="index.php?route=books.index&page=<?= min($totalPages, $currentPage + 1) ?>">Berikutnya</a>
+                    <li class="sn-page-item <?= $currentPage >= $totalPages ? 'is-disabled' : '' ?>">
+                        <a class="sn-page-link" href="index.php?route=books.index&page=<?= min($totalPages, $currentPage + 1) ?>">Berikutnya</a>
                     </li>
                 </ul>
             </nav>

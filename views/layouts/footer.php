@@ -1,5 +1,10 @@
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <footer class="sn-php-footer">
+        <div class="sn-php-footer-inner">
+            <span><strong>Muhammad Sultan Hafidz Herawan</strong> · A12.2024.07163 · S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS</span>
+            <span>Inventaris Perpustakaan PHP 8 Native MVC</span>
+        </div>
+    </footer>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const fileInput = document.getElementById('gambar');
@@ -9,7 +14,6 @@
             if (fileInput && preview) {
                 fileInput.addEventListener('change', function () {
                     const file = this.files[0];
-
                     if (!file) {
                         return;
                     }

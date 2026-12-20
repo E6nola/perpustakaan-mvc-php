@@ -1,75 +1,86 @@
-<div class="floating-orb orb-one"></div>
-<div class="floating-orb orb-two"></div>
-
-<div class="auth-wrapper d-flex align-items-center justify-content-center">
-    <div class="auth-shell w-100 p-4 p-lg-5">
-        <div class="text-center mb-4">
-            <span class="badge rounded-pill text-bg-info-subtle border border-info-subtle text-info-emphasis px-3 py-2 mb-3">Sistem Login</span>
-            <h1 class="fw-bold mb-2">Masuk ke Inventaris Perpustakaan</h1>
-            <p class="text-secondary mb-0">Gunakan akun yang tersimpan di database untuk mengelola data buku.</p>
+<section class="sn-auth-split">
+    <div class="sn-auth-solar">
+        <div class="sn-auth-rings" aria-hidden="true">
+            <div class="sn-auth-ring"></div>
+            <div class="sn-auth-ring"></div>
+            <div class="sn-auth-ring"></div>
         </div>
-
-        <form method="POST" action="index.php?route=login.submit" class="vstack gap-3">
-            <?= csrf_input() ?>
-            <div>
-                <label for="username" class="form-label">Username</label>
-                <input
-                    type="text"
-                    class="form-control form-control-lg"
-                    id="username"
-                    name="username"
-                    value="<?= e(old('username', remembered_username())) ?>"
-                    placeholder="Masukkan username"
-                    required
-                >
-            </div>
-            <div>
-                <label for="password" class="form-label">Password</label>
-                <input
-                    type="password"
-                    class="form-control form-control-lg"
-                    id="password"
-                    name="password"
-                    placeholder="Masukkan password"
-                    required
-                >
-            </div>
-            <div>
-                <label for="email" class="form-label">Email</label>
-                <input
-                    type="text"
-                    class="form-control form-control-lg"
-                    id="email"
-                    name="email"
-                    value="112202407163@mhs.dinus.ac.id"
-                    placeholder="Masukkan email"
-                    oninput="validateLoginEmail(this)"
-                >
-                <div id="login-email-error" class="text-danger small mt-1" style="display:none;">Isian tidak valid</div>
-            </div>
-            <div class="form-check text-secondary">
-                <input
-                    class="form-check-input"
-                    type="checkbox"
-                    value="1"
-                    id="remember_username"
-                    name="remember_username"
-                    <?= remembered_username() !== '' ? 'checked' : '' ?>
-                >
-                <label class="form-check-label" for="remember_username">Ingat username saya</label>
-            </div>
-            <button type="submit" class="btn btn-info btn-lg btn-soft fw-semibold">Masuk</button>
-        </form>
-
-        <div class="mt-4 pt-3 border-top border-secondary-subtle text-secondary small text-center">
-            Belum ada akun? <a href="index.php?route=register" class="link-info link-underline-opacity-0 link-underline-opacity-100-hover">Registrasi</a>
+        <div class="sn-php-wordmark" style="position:relative;z-index:1;">
+            KATAL<span class="sn-solar-o" style="background:#FFFFFF;" aria-hidden="true"></span><span class="sr-only">O</span>G MVC
         </div>
-
-        <div class="mt-3 pt-3 border-top border-secondary-subtle text-center">
-            <span class="text-secondary small">A12.2024.07163 &nbsp;·&nbsp; Muhammad Sultan Hafidz Herawan</span>
+        <div class="sn-auth-manifesto">
+            <h2 class="sn-auth-manifesto-title">Katalog &amp; Sirkulasi Perpustakaan Terstruktur.</h2>
+            <p style="margin:0;color:#0A0A0A;">Sistem inventaris PHP 8 Native MVC dengan pencatatan koleksi, sampul monograph, dan kendali peminjaman.</p>
+        </div>
+        <div style="position:relative;z-index:1;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;">
+            A12.2024.07163 · Fakultas Teknologi Cerdas (FTC) · UDINUS
         </div>
     </div>
-</div>
+
+    <div class="sn-auth-workspace">
+        <div class="sn-auth-card">
+            <h1 class="sn-php-h1" style="font-size:clamp(2rem, 3vw, 2.75rem);">Masuk ke Inventaris</h1>
+            <p class="sn-php-sub">Gunakan akun terdaftar untuk mengakses katalog dan sirkulasi buku.</p>
+
+            <form method="POST" action="index.php?route=login.submit" class="sn-auth-form">
+                <?= csrf_input() ?>
+                <div>
+                    <label for="username" class="sn-label">Username</label>
+                    <input
+                        type="text"
+                        class="sn-input"
+                        id="username"
+                        name="username"
+                        value="<?= e(old('username', remembered_username())) ?>"
+                        placeholder="Masukkan username"
+                        required
+                    >
+                </div>
+                <div>
+                    <label for="password" class="sn-label">Password</label>
+                    <input
+                        type="password"
+                        class="sn-input"
+                        id="password"
+                        name="password"
+                        placeholder="Masukkan password"
+                        required
+                    >
+                </div>
+                <div>
+                    <label for="email" class="sn-label">Email</label>
+                    <input
+                        type="text"
+                        class="sn-input"
+                        id="email"
+                        name="email"
+                        value="112202407163@mhs.dinus.ac.id"
+                        placeholder="Masukkan email"
+                        oninput="validateLoginEmail(this)"
+                    >
+                    <div id="login-email-error" class="sn-field-error" style="display:none;">Isian tidak valid</div>
+                </div>
+                <label class="sn-check-row" for="remember_username">
+                    <input
+                        type="checkbox"
+                        value="1"
+                        id="remember_username"
+                        name="remember_username"
+                        <?= remembered_username() !== '' ? 'checked' : '' ?>
+                    >
+                    <span>Ingat username saya</span>
+                </label>
+                <button type="submit" class="sn-btn sn-btn-solar" style="width:100%;min-height:56px;">
+                    Masuk <span aria-hidden="true">&#8599;</span>
+                </button>
+            </form>
+
+            <div class="sn-auth-footer-links">
+                Belum memiliki akun? <a href="index.php?route=register">Registrasi akun baru</a>
+            </div>
+        </div>
+    </div>
+</section>
 
 <script>
 function validateLoginEmail(input) {
