@@ -3,294 +3,439 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Perpustakaan MVC — Live Circulation Demo</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f172a'/><text x='16' y='21' font-size='14' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>PM</text></svg>">
+  <title>Perpustakaan MVC: Katalog &amp; Sirkulasi Pustaka</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230A0A0A'/><circle cx='16' cy='16' r='8' fill='%23F8D028'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="demo.css">
 </head>
-<body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">PM</div>
-        <div>
-          <div class="brand-title">Perpustakaan MVC <span class="badge-demo">Live Demo</span></div>
-          <div class="brand-sub">Simulasi Sirkulasi &amp; Katalog Pustaka · Mirroring PHP 8 MVC (<code>BookController</code> / <code>Book</code>)</div>
-        </div>
+<body id="top">
+  <header class="sn-masthead">
+    <div class="sn-masthead-inner">
+      <div class="sn-brand-cluster">
+        <a href="#top" class="sn-wordmark" aria-label="Katalog MVC Perpustakaan">
+          KATAL<span class="sn-solar-o" aria-hidden="true"></span><span class="sr-only">O</span>G MVC
+        </a>
+        <span class="sn-brand-divider" aria-hidden="true"></span>
+        <span class="sn-brand-caption">PHP 8 Native MVC · Sirkulasi Pustaka</span>
       </div>
-      <div class="topbar-actions">
-        <button type="button" class="btn btn-secondary" id="btnResetDemo" title="Kembalikan data awal">Reset Demo</button>
-        <button type="button" class="btn btn-primary" id="btnAddBook">+ Tambah Buku</button>
+
+      <div class="sn-masthead-controls">
+        <div class="sn-role-switch" role="group" aria-label="Peran pengguna demo">
+          <button type="button" class="sn-role-btn is-active" data-role="admin" aria-pressed="true">Admin</button>
+          <button type="button" class="sn-role-btn" data-role="member" aria-pressed="false">Anggota</button>
+        </div>
+        <button type="button" class="sn-hairline-btn" id="btnResetDemo" title="Kembalikan data awal">Reset Demo</button>
       </div>
     </div>
   </header>
 
-  <main class="container main-shell">
-    <!-- KPI Row -->
-    <section class="kpi-grid" aria-label="Ringkasan Sirkulasi">
-      <article class="kpi-card">
-        <div class="kpi-label">Total Judul Koleksi</div>
-        <div class="kpi-value" id="kpiTitles">0</div>
-        <div class="kpi-meta" id="kpiAvailableTitles">0 judul tersedia</div>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-label">Total Eksemplar (Stok)</div>
-        <div class="kpi-value" id="kpiTotalStock">0</div>
-        <div class="kpi-meta">Siap disirkulasikan</div>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-label">Sedang Dipinjam</div>
-        <div class="kpi-value" id="kpiActiveLoans">0</div>
-        <div class="kpi-meta" id="kpiOverdueCount">0 terlambat</div>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-label">Akumulasi Denda Berjalan</div>
-        <div class="kpi-value kpi-money" id="kpiTotalFine">Rp 0</div>
-        <div class="kpi-meta">Tarif Rp <span id="kpiTariffLabel">2.000</span> / hari</div>
-      </article>
-    </section>
+  <main class="sn-workspace">
+    <!-- Left 61.8% Daylight Library Broadsheet -->
+    <section class="sn-broadsheet" aria-label="Katalog dan Ringkasan Sirkulasi">
+      <h1 class="sn-page-title">Katalog &amp; Sirkulasi Pustaka</h1>
 
-    <!-- Analytics + Fine Calculator Strip -->
-    <section class="analytics-grid">
-      <article class="panel chart-panel">
-        <div class="panel-head">
-          <div>
-            <h2>Grafik Aktivitas Sirkulasi Mingguan</h2>
-            <p class="panel-desc">Tren peminjaman vs pengembalian 7 hari terakhir (sinkron dengan transaksi aktif)</p>
-          </div>
-          <div class="legend">
-            <span class="legend-item"><i class="dot dot-borrow"></i>Pinjam</span>
-            <span class="legend-item"><i class="dot dot-return"></i>Kembali</span>
-          </div>
-        </div>
-        <div class="svg-wrap" id="loanChartContainer"></div>
-      </article>
-
-      <article class="panel fine-panel">
-        <div class="panel-head">
-          <div>
-            <h2>Kalkulator Denda Keterlambatan</h2>
-            <p class="panel-desc">Hitung estimasi denda otomatis per hari keterlambatan</p>
-          </div>
-        </div>
-        <div class="fine-form">
-          <div class="field-row">
-            <label for="calcTariff">Tarif Denda / Hari (Rp)</label>
-            <input type="number" id="calcTariff" min="500" step="500" value="2000">
-          </div>
-          <div class="field-row-2">
-            <div class="field-row">
-              <label for="calcDueDate">Jatuh Tempo</label>
-              <input type="date" id="calcDueDate">
+      <!-- Swiss Broadsheet Focal Figure + Open Unboxed Editorial Metrics -->
+      <div class="sn-broadsheet-stats" aria-label="Ringkasan koleksi perpustakaan">
+        <div class="sn-hero-figure-wrap">
+          <span class="sn-margin-spine sn-vertical-rl" aria-hidden="true">KOLEKSI · 2026</span>
+          <div class="sn-focal-block">
+            <div class="sn-focal-num-row">
+              <span class="sn-focal-num sn-tabular" id="kpiTotalStock">0</span>
+              <span class="sn-focal-tag sn-vertical-rl sn-tabular" id="kpiHeroTag">0 PINJAM</span>
             </div>
-            <div class="field-row">
-              <label for="calcReturnDate">Tanggal Kembali</label>
-              <input type="date" id="calcReturnDate">
-            </div>
-          </div>
-          <div class="fine-result-box" id="fineCalcResult">
-            <div>
-              <span class="fine-days" id="fineCalcDays">0 hari terlambat</span>
-              <span class="fine-note" id="fineCalcNote">Dikembalikan tepat waktu</span>
-            </div>
-            <strong class="fine-amount" id="fineCalcAmount">Rp 0</strong>
+            <span class="sn-focal-caption">Eksemplar Siap Sirkulasi</span>
           </div>
         </div>
-      </article>
-    </section>
 
-    <!-- Navigation Tabs -->
-    <nav class="tabs" aria-label="Modul Perpustakaan">
-      <button type="button" class="tab-btn active" data-tab="catalog">Katalog Buku (<span id="tabCatalogCount">0</span>)</button>
-      <button type="button" class="tab-btn" data-tab="loans">Peminjaman Aktif (<span id="tabLoansCount">0</span>)</button>
-      <button type="button" class="tab-btn" data-tab="members">Direktori Anggota (<span id="tabMembersCount">0</span>)</button>
-    </nav>
-
-    <!-- Tab 1: Catalog -->
-    <section class="tab-panel active" id="panel-catalog">
-      <div class="toolbar">
-        <div class="search-box">
-          <input type="search" id="catalogSearch" placeholder="Cari ISBN, judul buku, pengarang, atau kode rak (mis. RAK-A01)...">
-        </div>
-        <div class="filter-pills" role="group" aria-label="Filter ketersediaan">
-          <button type="button" class="pill active" data-filter="all">Semua</button>
-          <button type="button" class="pill" data-filter="available">Tersedia</button>
-          <button type="button" class="pill" data-filter="borrowed">Dipinjam</button>
-          <button type="button" class="pill" data-filter="overdue">Terlambat</button>
+        <div class="sn-open-metrics">
+          <div class="sn-open-metric">
+            <div class="sn-metric-label">Judul Koleksi</div>
+            <div class="sn-metric-value sn-tabular" id="kpiTitles">0</div>
+            <div class="sn-metric-sub sn-tabular" id="kpiAvailableTitles">0 judul tersedia</div>
+          </div>
+          <div class="sn-open-metric">
+            <div class="sn-metric-label">Sedang Dipinjam</div>
+            <div class="sn-metric-value sn-tabular" id="kpiActiveLoans">0</div>
+            <div class="sn-metric-sub sn-tabular" id="kpiOverdueCount">0 terlambat</div>
+          </div>
+          <div class="sn-open-metric">
+            <div class="sn-metric-label">Denda Berjalan</div>
+            <div class="sn-metric-value is-money sn-tabular" id="kpiTotalFine">Rp 0</div>
+            <div class="sn-metric-sub sn-tabular">Rp <span id="kpiTariffLabel">2.000</span> / hari</div>
+          </div>
         </div>
       </div>
 
-      <div class="book-grid" id="bookGrid"></div>
-    </section>
+      <!-- Swiss Proportional Circulation Tape -->
+      <div class="sn-tape-section" aria-label="Komposisi sirkulasi eksemplar">
+        <div class="sn-tape-head">
+          <span class="sn-tape-title">Komposisi Sirkulasi Eksemplar</span>
+          <span class="sn-tape-summary sn-tabular" id="tapeSummaryText">0 tersedia · 0 dipinjam · 0 terlambat</span>
+        </div>
+        <div class="sn-tape-bar" id="circulationTape" role="img" aria-label="Proporsi eksemplar tersedia, dipinjam, dan terlambat"></div>
+        <div class="sn-tape-legend sn-tabular" id="tapeLegend"></div>
+      </div>
 
-    <!-- Tab 2: Active Loans & History -->
-    <section class="tab-panel" id="panel-loans">
-      <div class="panel table-panel">
-        <div class="panel-head">
-          <div>
-            <h2>Daftar Transaksi Peminjaman</h2>
-            <p class="panel-desc">Kelola pengembalian buku dan verifikasi denda keterlambatan secara langsung</p>
+      <!-- Circular Module Navigation Tabs -->
+      <nav class="sn-tabs" role="tablist" aria-label="Modul Perpustakaan">
+        <button type="button" class="sn-tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-catalog" id="tab-catalog" data-tab="catalog">
+          <span class="sn-tab-disc" aria-hidden="true">01</span>
+          <span>Katalog</span>
+          <span class="sn-tab-count sn-tabular" id="tabCatalogCount">0</span>
+        </button>
+        <button type="button" class="sn-tab-btn" role="tab" aria-selected="false" aria-controls="panel-loans" id="tab-loans" data-tab="loans">
+          <span class="sn-tab-disc" aria-hidden="true">02</span>
+          <span>Sirkulasi</span>
+          <span class="sn-tab-count sn-tabular" id="tabLoansCount">0</span>
+        </button>
+        <button type="button" class="sn-tab-btn" role="tab" aria-selected="false" aria-controls="panel-members" id="tab-members" data-tab="members">
+          <span class="sn-tab-disc" aria-hidden="true">03</span>
+          <span>Anggota</span>
+          <span class="sn-tab-count sn-tabular" id="tabMembersCount">0</span>
+        </button>
+      </nav>
+
+      <!-- Panel 01: Editorial Library Monograph Catalog -->
+      <section class="sn-tab-panel is-active" id="panel-catalog" role="tabpanel" aria-labelledby="tab-catalog">
+        <div class="sn-toolbar">
+          <div class="sn-search-field">
+            <label for="catalogSearch" class="sn-field-label">Pencarian Katalog</label>
+            <div class="sn-search-wrap">
+              <svg class="sn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                <line x1="15.5" y1="15.5" x2="21" y2="21"></line>
+              </svg>
+              <input type="search" id="catalogSearch" class="sn-underline-input" placeholder="ISBN, judul, pengarang, atau rak (mis. RAK-A01)">
+            </div>
+          </div>
+
+          <div class="sn-filter-group" role="group" aria-label="Filter ketersediaan buku">
+            <button type="button" class="sn-filter-disc is-active" data-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="sn-filter-disc" data-filter="available" aria-pressed="false">Tersedia</button>
+            <button type="button" class="sn-filter-disc" data-filter="borrowed" aria-pressed="false">Dipinjam</button>
+            <button type="button" class="sn-filter-disc" data-filter="overdue" aria-pressed="false">Terlambat</button>
           </div>
         </div>
-        <div class="table-scroll">
-          <table class="data-table">
+
+        <div class="sn-book-grid" id="bookGrid"></div>
+
+        <!-- Weekly Circulation Rhythm (Daylight SVG + Accessible Table Fallback) -->
+        <div class="sn-chart-block">
+          <div class="sn-section-head">
+            <div>
+              <h2 class="sn-section-title">Aktivitas Sirkulasi 7 Hari</h2>
+              <p class="sn-section-desc">Perbandingan harian buku dipinjam terhadap buku dikembalikan, sinkron langsung dengan transaksi aktif.</p>
+            </div>
+            <button type="button" class="sn-hairline-btn" id="btnToggleChartTable" aria-expanded="false" aria-controls="chartDataTableWrap">Tabel Data</button>
+          </div>
+          <div class="sn-chart-stage">
+            <div id="loanChartContainer"></div>
+            <div class="sn-chart-meta">
+              <div class="sn-tape-legend">
+                <span class="sn-legend-item"><span class="sn-swatch is-avail" aria-hidden="true"></span>Dipinjam</span>
+                <span class="sn-legend-item"><span class="sn-swatch is-borrowed" aria-hidden="true"></span>Dikembalikan</span>
+              </div>
+              <span class="sn-tape-summary sn-tabular" id="chartTotalCaption">Total 7 hari: 0 pinjam · 0 kembali</span>
+            </div>
+          </div>
+          <div class="sn-chart-table-wrap" id="chartDataTableWrap" hidden>
+            <table class="sn-ledger">
+              <thead>
+                <tr>
+                  <th>Hari</th>
+                  <th class="sn-text-right">Dipinjam</th>
+                  <th class="sn-text-right">Dikembalikan</th>
+                </tr>
+              </thead>
+              <tbody id="chartTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 02: Open 1px Hairline Circulation Ledger -->
+      <section class="sn-tab-panel" id="panel-loans" role="tabpanel" aria-labelledby="tab-loans">
+        <div class="sn-ledger-toolbar">
+          <div>
+            <h2 class="sn-section-title">Buku Besar Sirkulasi</h2>
+            <p class="sn-section-desc">Pilih transaksi aktif untuk memproses pengembalian atau meninjau denda keterlambatan di meja sirkulasi.</p>
+          </div>
+          <div class="sn-filter-group" role="group" aria-label="Filter status transaksi">
+            <button type="button" class="sn-filter-disc is-active" data-loan-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="sn-filter-disc" data-loan-filter="active" aria-pressed="false">Aktif</button>
+            <button type="button" class="sn-filter-disc" data-loan-filter="overdue" aria-pressed="false">Terlambat</button>
+            <button type="button" class="sn-filter-disc" data-loan-filter="returned" aria-pressed="false">Selesai</button>
+          </div>
+        </div>
+
+        <div class="sn-table-scroll">
+          <table class="sn-ledger">
             <thead>
               <tr>
-                <th>Kode Pinjam</th>
-                <th>Buku</th>
+                <th>No</th>
+                <th>Kode</th>
+                <th>Judul Koleksi</th>
                 <th>Peminjam</th>
-                <th>Tgl Pinjam</th>
-                <th>Jatuh Tempo</th>
+                <th>Pinjam / Tempo</th>
                 <th>Status</th>
-                <th>Denda</th>
-                <th class="text-right">Aksi</th>
+                <th class="sn-text-right">Denda</th>
+                <th class="sn-text-right">Aksi</th>
               </tr>
             </thead>
             <tbody id="loansTableBody"></tbody>
           </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Tab 3: Members Directory -->
-    <section class="tab-panel" id="panel-members">
-      <div class="panel table-panel">
-        <div class="panel-head">
+      <!-- Panel 03: Open 1px Hairline Member Directory -->
+      <section class="sn-tab-panel" id="panel-members" role="tabpanel" aria-labelledby="tab-members">
+        <div class="sn-ledger-toolbar">
           <div>
-            <h2>Direktori Anggota Aktif</h2>
-            <p class="panel-desc">Daftar anggota mahasiswa &amp; dosen yang terdaftar dalam sistem sirkulasi</p>
+            <h2 class="sn-section-title">Direktori Anggota Aktif</h2>
+            <p class="sn-section-desc">Mahasiswa dan dosen terdaftar yang memiliki hak sirkulasi pada sistem inventaris.</p>
           </div>
-          <input type="search" id="memberSearch" class="member-search-input" placeholder="Cari nama atau NIM anggota...">
+          <button type="button" class="sn-solid-btn" id="btnToggleAddMember" aria-expanded="false" aria-controls="addMemberPanel">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+              <line x1="8" y1="2" x2="8" y2="14"></line>
+              <line x1="2" y1="8" x2="14" y2="8"></line>
+            </svg>
+            Daftar Anggota
+          </button>
         </div>
-        <div class="table-scroll">
-          <table class="data-table">
+
+        <!-- Inline Member Registration Panel (Admin) -->
+        <div class="sn-member-form-panel" id="addMemberPanel" hidden>
+          <div class="sn-form-error" id="memberFormError" role="alert" tabindex="-1" hidden></div>
+          <form id="addMemberForm" novalidate>
+            <div class="sn-member-form-grid">
+              <div class="sn-field">
+                <label for="memberNim" class="sn-field-label">ID Anggota / NIM</label>
+                <input type="text" id="memberNim" class="sn-underline-input" placeholder="A12.2024.07171" required>
+              </div>
+              <div class="sn-field">
+                <label for="memberName" class="sn-field-label">Nama Lengkap</label>
+                <input type="text" id="memberName" class="sn-underline-input" placeholder="Nama lengkap anggota" required>
+              </div>
+              <div class="sn-field">
+                <label for="memberProdi" class="sn-field-label">Program Studi</label>
+                <input type="text" id="memberProdi" class="sn-underline-input" placeholder="Sistem Informasi" required>
+              </div>
+            </div>
+            <div class="sn-member-form-actions">
+              <button type="submit" class="sn-solid-btn">Simpan Anggota</button>
+              <button type="button" class="sn-hairline-btn" id="btnCancelMember">Batal</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="sn-toolbar">
+          <div class="sn-search-field">
+            <label for="memberSearch" class="sn-field-label">Cari Anggota</label>
+            <div class="sn-search-wrap">
+              <svg class="sn-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                <line x1="15.5" y1="15.5" x2="21" y2="21"></line>
+              </svg>
+              <input type="search" id="memberSearch" class="sn-underline-input" placeholder="Nama lengkap, NIM, atau program studi">
+            </div>
+          </div>
+        </div>
+
+        <div class="sn-table-scroll">
+          <table class="sn-ledger">
             <thead>
               <tr>
-                <th>ID Anggota / NIM</th>
+                <th>No</th>
+                <th>ID / NIM</th>
                 <th>Nama Lengkap</th>
                 <th>Program Studi</th>
                 <th>Status</th>
-                <th>Pinjaman Aktif</th>
-                <th>Estimasi Denda</th>
+                <th class="sn-text-right">Pinjaman</th>
+                <th class="sn-text-right">Estimasi Denda</th>
               </tr>
             </thead>
             <tbody id="membersTableBody"></tbody>
           </table>
         </div>
-      </div>
+      </section>
     </section>
+
+    <!-- Right 38.2% Tri-Band Borrowing & Book Composer Column -->
+    <aside class="sn-desk-col" id="deskColumn" aria-label="Meja Sirkulasi dan Komposer Koleksi">
+      <!-- Band 1: Pure White Composer Workspace -->
+      <div class="sn-desk-composer">
+        <div class="sn-desk-tabs" role="tablist" aria-label="Mode meja sirkulasi">
+          <button type="button" class="sn-desk-tab is-active" role="tab" aria-selected="true" data-desk-mode="borrow" id="deskTabBorrow">Pinjam</button>
+          <button type="button" class="sn-desk-tab" role="tab" aria-selected="false" data-desk-mode="return" id="deskTabReturn">Kembali &amp; Denda</button>
+          <button type="button" class="sn-desk-tab" role="tab" aria-selected="false" data-desk-mode="book" id="deskTabBook">Koleksi</button>
+        </div>
+
+        <div class="sn-desk-heading-row">
+          <h2 class="sn-desk-title" id="deskTitle">Catat Peminjaman</h2>
+          <button type="button" class="sn-text-link-btn" id="btnCancelEditBook" hidden>Batal Edit</button>
+        </div>
+
+        <div class="sn-form-error" id="deskError" role="alert" tabindex="-1" hidden></div>
+
+        <!-- Mode A: Borrowing Form -->
+        <form id="borrowForm" class="sn-desk-form" novalidate>
+          <div class="sn-field">
+            <label for="borrowBookId" class="sn-field-label">Koleksi Buku</label>
+            <select id="borrowBookId" class="sn-underline-select" required></select>
+          </div>
+          <div class="sn-field">
+            <label for="borrowMember" class="sn-field-label">Anggota Peminjam</label>
+            <select id="borrowMember" class="sn-underline-select" required></select>
+          </div>
+          <div class="sn-field-row-2">
+            <div class="sn-field">
+              <label for="borrowDate" class="sn-field-label">Tanggal Pinjam</label>
+              <input type="date" id="borrowDate" class="sn-underline-input sn-tabular" required>
+            </div>
+            <div class="sn-field">
+              <span class="sn-field-label" id="durationGroupLabel">Durasi Pinjam</span>
+              <input type="hidden" id="borrowDuration" value="7">
+              <div class="sn-duration-group" role="group" aria-labelledby="durationGroupLabel">
+                <button type="button" class="sn-duration-disc" data-duration="3" aria-pressed="false">3H</button>
+                <button type="button" class="sn-duration-disc is-active" data-duration="7" aria-pressed="true">7H</button>
+                <button type="button" class="sn-duration-disc" data-duration="14" aria-pressed="false">14H</button>
+              </div>
+            </div>
+          </div>
+          <div class="sn-duration-hint" id="borrowDurationNote">Pinjaman reguler 7 hari kalender.</div>
+        </form>
+
+        <!-- Mode B: Return & Fine Calculator Form -->
+        <form id="returnForm" class="sn-desk-form" novalidate hidden>
+          <div class="sn-field">
+            <label for="returnLoanId" class="sn-field-label">Transaksi Aktif / Simulasi</label>
+            <select id="returnLoanId" class="sn-underline-select"></select>
+          </div>
+          <div class="sn-field">
+            <label for="calcTariff" class="sn-field-label">Tarif Denda / Hari (Rp)</label>
+            <input type="number" id="calcTariff" class="sn-underline-input sn-tabular" min="0" step="500" value="2000">
+          </div>
+          <div class="sn-field-row-2">
+            <div class="sn-field">
+              <label for="calcDueDate" class="sn-field-label">Jatuh Tempo</label>
+              <input type="date" id="calcDueDate" class="sn-underline-input sn-tabular">
+            </div>
+            <div class="sn-field">
+              <label for="calcReturnDate" class="sn-field-label">Tanggal Kembali</label>
+              <input type="date" id="calcReturnDate" class="sn-underline-input sn-tabular">
+            </div>
+          </div>
+        </form>
+
+        <!-- Mode C: Add / Edit Book Form (Admin CRUD) -->
+        <form id="bookForm" class="sn-desk-form" novalidate hidden>
+          <div class="sn-role-notice" id="bookRoleNotice" hidden>
+            Mode Anggota aktif. Beralih ke peran Admin di bilah atas untuk menambah atau mengubah data koleksi.
+          </div>
+          <input type="hidden" id="editBookId" value="">
+          <div class="sn-field">
+            <label for="newTitle" class="sn-field-label">Judul Buku</label>
+            <input type="text" id="newTitle" class="sn-underline-input" placeholder="Rekayasa Perangkat Lunak Modern" required>
+          </div>
+          <div class="sn-field-row-2">
+            <div class="sn-field">
+              <label for="newAuthor" class="sn-field-label">Pengarang</label>
+              <input type="text" id="newAuthor" class="sn-underline-input" placeholder="Nama pengarang" required>
+            </div>
+            <div class="sn-field">
+              <label for="newIsbn" class="sn-field-label">ISBN</label>
+              <input type="text" id="newIsbn" class="sn-underline-input sn-tabular" placeholder="978-602-XXXX-XX-X" required>
+            </div>
+          </div>
+          <div class="sn-field-row-2">
+            <div class="sn-field">
+              <label for="newShelf" class="sn-field-label">Kode Rak</label>
+              <input type="text" id="newShelf" class="sn-underline-input sn-tabular" placeholder="RAK-A04" required>
+            </div>
+            <div class="sn-field">
+              <label for="newYear" class="sn-field-label">Tahun Terbit</label>
+              <input type="number" id="newYear" class="sn-underline-input sn-tabular" min="1950" max="2030" value="2025" required>
+            </div>
+          </div>
+          <div class="sn-field">
+            <label for="newStock" class="sn-field-label">Stok Eksemplar</label>
+            <input type="number" id="newStock" class="sn-underline-input sn-tabular" min="1" max="99" value="3" required>
+          </div>
+        </form>
+      </div>
+
+      <!-- Band 2: Ink Black [24, 24, 0, 0] Active Circulation & Fine Summary -->
+      <div class="sn-summary-slab" aria-live="polite">
+        <div class="sn-summary-rows">
+          <div class="sn-summary-row">
+            <span class="sn-summary-key" id="sumKey1">Buku Terpilih</span>
+            <span class="sn-summary-val" id="sumVal1">-</span>
+          </div>
+          <div class="sn-summary-row">
+            <span class="sn-summary-key" id="sumKey2">Peminjam</span>
+            <span class="sn-summary-val" id="sumVal2">-</span>
+          </div>
+          <div class="sn-summary-row">
+            <span class="sn-summary-key" id="sumKey3">Jatuh Tempo</span>
+            <span class="sn-summary-val sn-tabular" id="sumVal3">-</span>
+          </div>
+        </div>
+
+        <div class="sn-summary-divider" aria-hidden="true"></div>
+
+        <div class="sn-summary-total-row">
+          <span class="sn-summary-total-label" id="sumTotalLabel">Pinjaman Aktif</span>
+          <span class="sn-summary-total-val sn-tabular" id="sumTotalVal">0 Aktif</span>
+        </div>
+
+        <div class="sn-summary-pulse sn-tabular">
+          <span>Sirkulasi Berjalan</span>
+          <span>
+            <span class="sn-pulse-highlight" id="pulseActiveCount">0 Aktif</span>
+            · <span id="pulseOverdueCount">0 Terlambat</span>
+            · <span id="pulseFineTotal">Rp 0</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Band 3: Full-Width Sunburst Yellow Action CTA -->
+      <div class="sn-cta-wrap">
+        <button type="button" id="deskPrimaryCta" class="sn-triband-cta">
+          <span id="deskPrimaryCtaText">Catat Peminjaman</span>
+          <span aria-hidden="true">&#8599;</span>
+        </button>
+      </div>
+    </aside>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>Arsitektur Asli: PHP 8 Native MVC (<code>config/</code>, <code>controllers/</code>, <code>models/</code>, <code>views/</code>, <code>database.sql</code>)</span>
-      <span>Data demo tersimpan lokal di <code>localStorage</code></span>
+  <footer class="sn-footer">
+    <div class="sn-footer-inner">
+      <span>
+        <span class="sn-footer-strong">Muhammad Sultan Hafidz Herawan</span>
+        · A12.2024.07163 · S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS
+      </span>
+      <span>PHP 8 Native MVC (controllers, models, views) · Penyimpanan lokal aktif</span>
     </div>
   </footer>
 
-  <!-- Borrow Modal -->
-  <div class="modal-backdrop" id="borrowModal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="borrowModalTitle">
-      <div class="modal-head">
-        <h3 id="borrowModalTitle">Pinjam Buku</h3>
-        <button type="button" class="icon-close" data-close-modal="borrowModal" aria-label="Tutup">&times;</button>
+  <!-- Destructive Confirmation Dialog (16px Soft Radius Strictly for Delete) -->
+  <div class="sn-dialog-backdrop" id="deleteDialog" hidden>
+    <div class="sn-dialog-card" role="dialog" aria-modal="true" aria-labelledby="deleteDialogTitle">
+      <h2 class="sn-dialog-title" id="deleteDialogTitle">Hapus Koleksi Buku</h2>
+      <p class="sn-dialog-body" id="deleteDialogBody">Tindakan ini akan menghapus data buku dari katalog demo.</p>
+      <div class="sn-dialog-actions">
+        <button type="button" class="sn-hairline-btn" id="btnCancelDelete">Batal</button>
+        <button type="button" class="sn-danger-btn" id="btnConfirmDelete">Hapus Permanen</button>
       </div>
-      <form id="borrowForm" class="modal-body">
-        <input type="hidden" id="borrowBookId">
-        <div class="selected-book-summary" id="borrowBookSummary"></div>
-        <div class="field-row">
-          <label for="borrowMember">Pilih Anggota Peminjam</label>
-          <select id="borrowMember" required></select>
-        </div>
-        <div class="field-row-2">
-          <div class="field-row">
-            <label for="borrowDate">Tanggal Pinjam</label>
-            <input type="date" id="borrowDate" required>
-          </div>
-          <div class="field-row">
-            <label for="borrowDuration">Durasi Pinjam (Hari)</label>
-            <select id="borrowDuration">
-              <option value="7">7 Hari (Reguler)</option>
-              <option value="14">14 Hari (Riset / Skripsi)</option>
-              <option value="3">3 Hari (Referensi Singkat)</option>
-            </select>
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" data-close-modal="borrowModal">Batal</button>
-          <button type="submit" class="btn btn-primary">Konfirmasi Peminjaman</button>
-        </div>
-      </form>
     </div>
   </div>
 
-  <!-- Return Modal -->
-  <div class="modal-backdrop" id="returnModal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="returnModalTitle">
-      <div class="modal-head">
-        <h3 id="returnModalTitle">Pengembalian Buku</h3>
-        <button type="button" class="icon-close" data-close-modal="returnModal" aria-label="Tutup">&times;</button>
-      </div>
-      <form id="returnForm" class="modal-body">
-        <input type="hidden" id="returnLoanId">
-        <div class="selected-book-summary" id="returnSummary"></div>
-        <div class="field-row">
-          <label for="returnActualDate">Tanggal Pengembalian</label>
-          <input type="date" id="returnActualDate" required>
-        </div>
-        <div class="fine-result-box" id="returnFinePreview"></div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" data-close-modal="returnModal">Batal</button>
-          <button type="submit" class="btn btn-primary">Selesaikan Pengembalian</button>
-        </div>
-      </form>
-    </div>
+  <div class="sn-toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="sn-toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
   </div>
-
-  <!-- Add Book Modal -->
-  <div class="modal-backdrop" id="addBookModal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addBookModalTitle">
-      <div class="modal-head">
-        <h3 id="addBookModalTitle">Tambah Koleksi Buku Baru</h3>
-        <button type="button" class="icon-close" data-close-modal="addBookModal" aria-label="Tutup">&times;</button>
-      </div>
-      <form id="addBookForm" class="modal-body">
-        <div class="field-row">
-          <label for="newTitle">Judul Buku</label>
-          <input type="text" id="newTitle" required placeholder="Contoh: Rekayasa Perangkat Lunak Modern">
-        </div>
-        <div class="field-row-2">
-          <div class="field-row">
-            <label for="newAuthor">Pengarang</label>
-            <input type="text" id="newAuthor" required placeholder="Nama pengarang">
-          </div>
-          <div class="field-row">
-            <label for="newIsbn">ISBN</label>
-            <input type="text" id="newIsbn" required placeholder="978-602-XXXX-XX-X">
-          </div>
-        </div>
-        <div class="field-row-3">
-          <div class="field-row">
-            <label for="newShelf">Kode Rak</label>
-            <input type="text" id="newShelf" required placeholder="RAK-A04">
-          </div>
-          <div class="field-row">
-            <label for="newYear">Tahun</label>
-            <input type="number" id="newYear" min="1980" max="2030" value="2025" required>
-          </div>
-          <div class="field-row">
-            <label for="newStock">Stok</label>
-            <input type="number" id="newStock" min="1" max="99" value="3" required>
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" data-close-modal="addBookModal">Batal</button>
-          <button type="submit" class="btn btn-primary">Simpan Buku</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="demo.js"></script>
 </body>
