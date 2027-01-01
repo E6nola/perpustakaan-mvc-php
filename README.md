@@ -19,7 +19,7 @@ Seluruh kode sumber backend tetap dipertahankan utuh:
 - `config/` (`database.php`, `helpers.php`, `schema.php`): Koneksi `mysqli`, sanitasi input, unggah thumbnail otomatis, dan auto-migrasi skema database
 - `controllers/` (`AuthController.php`, `BookController.php`): Pengendali autentikasi, CRUD koleksi, dan transaksi peminjaman
 - `models/` (`Book.php`, `User.php`): Query prepared statements
-- `views/` (`auth/`, `books/`, `layouts/`) & `assets/solar-noir-php.css`: Antarmuka editorial responsif selaras dengan demo statis
+- `views/` (`auth/`, `books/`, `layouts/`) & `assets/paper-ink-php.css`: Antarmuka editorial responsif selaras dengan demo statis
 - `database.sql`: Skema awal database `uts_pwl`
 - `uploads/`: Sampul buku dan thumbnail
 
