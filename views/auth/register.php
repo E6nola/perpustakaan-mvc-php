@@ -6,7 +6,7 @@
             <div class="sn-auth-ring"></div>
         </div>
         <div class="sn-php-wordmark" style="position:relative;z-index:1;">
-            KATAL<span class="sn-solar-o" style="background:#FFFFFF;" aria-hidden="true"></span><span class="sr-only">O</span>G MVC
+            KATALOG MVC
         </div>
         <div class="sn-auth-manifesto">
             <h2 class="sn-auth-manifesto-title">Pendaftaran Anggota Sirkulasi.</h2>

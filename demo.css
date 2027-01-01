@@ -1,26 +1,20 @@
-/* ==========================================================================
-   Perpustakaan MVC: SOLAR NOIR v1.0 Stylesheet
-   Locked Palette: #F8D028 / #F8B828 / #FFFFFF / #0A0A0A / #DFE1DD / #ECEEE9
-   Typography: Bodoni Moda + Jost | Golden Symmetry Phi 61.8% : 38.2%
-   ========================================================================== */
-
 :root {
-  --sn-solar: #F8D028;
-  --sn-solar-ring: #F8B828;
+  --sn-solar: #1D1D1F;
+  --sn-solar-ring: #EAEAEF;
   --sn-white: #FFFFFF;
-  --sn-ink: #0A0A0A;
-  --sn-stone: #DFE1DD;
-  --sn-stone-soft: #ECEEE9;
-  --sn-hairline: #C6C8C2;
-  --sn-muted: #636560;
-  --sn-dark-surface: #141414;
-  --sn-dark-border: #262626;
-  --sn-dark-muted: #9A9C96;
+  --sn-ink: #1D1D1F;
+  --sn-stone: #EFEFF2;
+  --sn-stone-soft: #F5F5F7;
+  --sn-hairline: #E8E8EC;
+  --sn-muted: #6E6E73;
+  --sn-dark-surface: #2C2C2E;
+  --sn-dark-border: #3A3A3C;
+  --sn-dark-muted: #A1A1A6;
   --sn-destructive: #C81E1E;
   --sn-destructive-noir: #F87171;
 
-  --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
-  --font-ui: "Jost", "Futura", system-ui, -apple-system, sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-snap: 140ms;
@@ -51,8 +45,8 @@ body {
 }
 
 ::selection {
-  background: var(--sn-solar);
-  color: var(--sn-ink);
+  background: #1D1D1F;
+  color: #FFFFFF;
 }
 
 ::-webkit-scrollbar {
@@ -94,17 +88,15 @@ body {
   white-space: nowrap;
 }
 
-/* Focus Accessibility */
 :focus-visible {
   outline: 2px solid var(--sn-ink);
   outline-offset: 2px;
 }
 
 .sn-summary-slab :focus-visible {
-  outline-color: var(--sn-solar);
+  outline-color: #FFFFFF;
 }
 
-/* Interactive Base */
 button,
 a[href],
 select,
@@ -120,9 +112,6 @@ input:disabled {
   opacity: 0.42;
 }
 
-/* ==========================================================================
-   Top Editorial Masthead
-   ========================================================================== */
 .sn-masthead {
   position: sticky;
   top: 0;
@@ -168,11 +157,12 @@ input:disabled {
   width: 0.72em;
   height: 0.72em;
   border-radius: 9999px;
-  background: var(--sn-solar);
+  background: #1D1D1F;
   margin: 0 0.05em;
   vertical-align: middle;
   flex-shrink: 0;
-}
+
+  color: #FFFFFF;}
 
 .sn-brand-divider {
   width: 1px;
@@ -211,7 +201,7 @@ input:disabled {
   font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   min-height: 40px;
   padding: 0 16px;
@@ -245,11 +235,11 @@ input:disabled {
   background: var(--sn-white);
   color: var(--sn-ink);
   border: 1px solid var(--sn-hairline);
-  border-radius: 0;
+  border-radius: 9999px;
   font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   transition: background-color var(--duration-snap) var(--ease-editorial),
     border-color var(--duration-snap) var(--ease-editorial),
@@ -258,7 +248,7 @@ input:disabled {
 
 .sn-hairline-btn:hover:not(:disabled) {
   background: var(--sn-stone-soft);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .sn-hairline-btn:active:not(:disabled) {
@@ -275,12 +265,12 @@ input:disabled {
   padding: 0 16px;
   background: var(--sn-ink);
   color: var(--sn-white);
-  border: 1px solid var(--sn-ink);
-  border-radius: 0;
+  border: 1px solid #E8E8EC;
+  border-radius: 9999px;
   font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   transition: background-color var(--duration-snap) var(--ease-editorial),
     color var(--duration-snap) var(--ease-editorial),
@@ -288,9 +278,9 @@ input:disabled {
 }
 
 .sn-solid-btn:hover:not(:disabled) {
-  background: var(--sn-solar);
-  border-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background: #1D1D1F;
+  border-color: #E8E8EC;
+  color: #FFFFFF;
 }
 
 .sn-solid-btn:active:not(:disabled) {
@@ -307,11 +297,11 @@ input:disabled {
   background: var(--sn-white);
   color: var(--sn-destructive);
   border: 1px solid var(--sn-destructive);
-  border-radius: 0;
+  border-radius: 9999px;
   font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   transition: background-color var(--duration-snap) var(--ease-editorial),
     color var(--duration-snap) var(--ease-editorial),
@@ -327,9 +317,6 @@ input:disabled {
   transform: scale(0.985);
 }
 
-/* ==========================================================================
-   Phi Grid Workspace (61.8% Broadsheet : 38.2% Tri-Band Desk)
-   ========================================================================== */
 .sn-workspace {
   max-width: 1440px;
   margin: 0 auto;
@@ -344,7 +331,6 @@ input:disabled {
   border-right: 1px solid var(--sn-hairline);
 }
 
-/* Broadsheet Header & Monumental Figure */
 .sn-page-title {
   margin: 0 0 24px 0;
   font-family: var(--font-display);
@@ -360,7 +346,7 @@ input:disabled {
   grid-template-columns: auto minmax(0, 1fr);
   gap: 24px;
   padding: 24px 0;
-  border-top: 1px solid var(--sn-ink);
+  border-top: 1px solid #E8E8EC;
   border-bottom: 1px solid var(--sn-hairline);
   align-items: stretch;
 }
@@ -404,8 +390,8 @@ input:disabled {
 }
 
 .sn-focal-tag {
-  background: var(--sn-solar);
-  color: var(--sn-ink);
+  background: #1D1D1F;
+  color: #FFFFFF;
   padding: 6px 5px;
   display: inline-flex;
   align-items: center;
@@ -414,7 +400,7 @@ input:disabled {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  border-radius: 0;
+  border-radius: 9999px;
   align-self: stretch;
 }
 
@@ -473,7 +459,6 @@ input:disabled {
   color: var(--sn-muted);
 }
 
-/* Swiss Proportional Circulation Tape */
 .sn-tape-section {
   margin-top: 24px;
 }
@@ -529,8 +514,8 @@ input:disabled {
 }
 
 .sn-tape-seg.is-borrowed {
-  background: var(--sn-solar);
-  color: var(--sn-ink);
+  background: #D2D2D7;
+  color: #1D1D1F;
 }
 
 .sn-tape-seg.is-overdue {
@@ -565,16 +550,16 @@ input:disabled {
 }
 
 .sn-swatch.is-borrowed {
-  background: var(--sn-solar);
-  border: 1px solid var(--sn-ink);
-}
+  background: #1D1D1F;
+  border: 1px solid #E8E8EC;
+
+  color: #FFFFFF;}
 
 .sn-swatch.is-overdue {
   background: var(--sn-stone);
-  border: 1px solid var(--sn-ink);
+  border: 1px solid #E8E8EC;
 }
 
-/* Circular Module Tabs */
 .sn-tabs {
   margin-top: 32px;
   display: flex;
@@ -600,7 +585,7 @@ input:disabled {
   font-family: var(--font-ui);
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   transition: color var(--duration-snap) var(--ease-editorial),
     border-color var(--duration-snap) var(--ease-editorial),
@@ -638,7 +623,7 @@ input:disabled {
 
 .sn-tab-btn.is-active .sn-tab-disc {
   background: var(--sn-ink);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   color: var(--sn-white);
 }
 
@@ -661,9 +646,6 @@ input:disabled {
   display: block;
 }
 
-/* ==========================================================================
-   Toolbar: Underline Search & Circular Filter Discs
-   ========================================================================== */
 .sn-toolbar {
   display: flex;
   align-items: flex-end;
@@ -717,7 +699,7 @@ input:disabled {
   color: var(--sn-ink);
   border: none;
   border-bottom: 1px solid var(--sn-hairline);
-  border-radius: 0;
+  border-radius: 16px;
   font-family: var(--font-ui);
   font-size: 16px;
   line-height: 1.4;
@@ -756,7 +738,7 @@ input:disabled {
   font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   transition: background-color var(--duration-snap) var(--ease-editorial),
     border-color var(--duration-snap) var(--ease-editorial),
@@ -766,12 +748,12 @@ input:disabled {
 
 .sn-filter-disc:hover:not(.is-active) {
   background: var(--sn-stone-soft);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .sn-filter-disc.is-active {
   background: var(--sn-ink);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   color: var(--sn-white);
 }
 
@@ -779,9 +761,6 @@ input:disabled {
   transform: scale(0.985);
 }
 
-/* ==========================================================================
-   Monograph Book Grid (Sharp 0px Tiles + Inner-Right Vertical Yellow Strip)
-   ========================================================================== */
 .sn-book-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -801,12 +780,12 @@ input:disabled {
 }
 
 .sn-book-tile:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .sn-book-tile.is-selected {
   background: var(--sn-stone-soft);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .sn-book-media {
@@ -824,7 +803,7 @@ input:disabled {
   height: 100%;
   object-fit: cover;
   object-position: left top;
-  border-radius: 0;
+  border-radius: 16px;
   filter: grayscale(100%) contrast(1.08);
   transition: filter var(--duration-toggle) var(--ease-editorial);
 }
@@ -839,8 +818,8 @@ input:disabled {
   right: 0;
   bottom: 0;
   width: 24px;
-  background: var(--sn-solar);
-  color: var(--sn-ink);
+  background: #1D1D1F;
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -853,7 +832,7 @@ input:disabled {
 
 .sn-book-strip.is-out {
   background: var(--sn-ink);
-  color: var(--sn-solar);
+  color: #1D1D1F;
 }
 
 .sn-book-body {
@@ -901,9 +880,10 @@ input:disabled {
 }
 
 .sn-dot.is-active {
-  background: var(--sn-solar);
-  border: 1px solid var(--sn-ink);
-}
+  background: #1D1D1F;
+  border: 1px solid #E8E8EC;
+
+  color: #FFFFFF;}
 
 .sn-dot.is-overdue {
   background: var(--sn-destructive);
@@ -972,7 +952,7 @@ input:disabled {
   background: var(--sn-white);
   color: var(--sn-ink);
   border: 1px solid var(--sn-hairline);
-  border-radius: 0;
+  border-radius: 9999px;
   transition: background-color var(--duration-snap) var(--ease-editorial),
     border-color var(--duration-snap) var(--ease-editorial),
     color var(--duration-snap) var(--ease-editorial),
@@ -981,7 +961,7 @@ input:disabled {
 
 .sn-icon-action:hover {
   background: var(--sn-stone-soft);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .sn-icon-action.is-danger:hover {
@@ -994,9 +974,6 @@ input:disabled {
   transform: scale(0.985);
 }
 
-/* ==========================================================================
-   Daylight Weekly Circulation Matrix (Below Catalog)
-   ========================================================================== */
 .sn-chart-block {
   margin-top: 48px;
   padding-top: 24px;
@@ -1031,7 +1008,7 @@ input:disabled {
 .sn-chart-stage {
   background: var(--sn-stone-soft);
   padding: 24px;
-  border-radius: 0;
+  border-radius: 9999px;
 }
 
 .sn-chart-stage svg {
@@ -1054,9 +1031,6 @@ input:disabled {
   overflow-x: auto;
 }
 
-/* ==========================================================================
-   Open 1px Hairline Ledgers (Sirkulasi & Anggota)
-   ========================================================================== */
 .sn-ledger-toolbar {
   display: flex;
   align-items: flex-end;
@@ -1086,7 +1060,7 @@ input:disabled {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--sn-muted);
-  border-bottom: 1px solid var(--sn-ink);
+  border-bottom: 1px solid #E8E8EC;
   white-space: nowrap;
 }
 
@@ -1134,7 +1108,6 @@ input:disabled {
   padding-left: 12px;
 }
 
-/* Inline Add Member Panel */
 .sn-member-form-panel {
   background: var(--sn-stone-soft);
   padding: 24px;
@@ -1155,7 +1128,6 @@ input:disabled {
   flex-wrap: wrap;
 }
 
-/* Empty State (Thick Ring Motif) */
 .sn-empty-state {
   grid-column: 1 / -1;
   padding: 48px 24px;
@@ -1168,7 +1140,7 @@ input:disabled {
   width: 48px;
   height: 48px;
   border-radius: 9999px;
-  border: 8px solid var(--sn-solar-ring);
+  border: 8px solid #E8E8EC;
   margin: 0 auto 16px;
 }
 
@@ -1187,9 +1159,6 @@ input:disabled {
   max-width: 44ch;
 }
 
-/* ==========================================================================
-   Right 38.2% Tri-Band Borrowing & Book Composer Column
-   ========================================================================== */
 .sn-desk-col {
   min-width: 0;
   position: sticky;
@@ -1199,7 +1168,6 @@ input:disabled {
   background: var(--sn-white);
 }
 
-/* Band 1: Light Composer Workspace */
 .sn-desk-composer {
   padding: 28px 32px 24px;
   background: var(--sn-white);
@@ -1265,7 +1233,7 @@ input:disabled {
   font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--sn-muted);
   text-decoration: underline;
@@ -1344,12 +1312,12 @@ input:disabled {
 
 .sn-duration-disc:hover:not(.is-active) {
   background: var(--sn-stone-soft);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .sn-duration-disc.is-active {
   background: var(--sn-ink);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   color: var(--sn-white);
 }
 
@@ -1362,7 +1330,6 @@ input:disabled {
   color: var(--sn-muted);
 }
 
-/* Band 2: Ink Black [24, 24, 0, 0] Summary Slab */
 .sn-summary-slab {
   background: var(--sn-ink);
   color: var(--sn-white);
@@ -1428,7 +1395,7 @@ input:disabled {
   font-size: 28px;
   font-weight: 500;
   line-height: 1.05;
-  color: var(--sn-solar);
+  color: #FFFFFF;
 }
 
 .sn-summary-total-val.is-alert {
@@ -1451,11 +1418,10 @@ input:disabled {
 }
 
 .sn-pulse-highlight {
-  color: var(--sn-solar);
+  color: #FFFFFF;
   font-weight: 600;
 }
 
-/* Band 3: Full-Width Sunburst Yellow Action Slab */
 .sn-cta-wrap {
   margin: 0 16px 24px;
 }
@@ -1465,10 +1431,10 @@ input:disabled {
   width: 100%;
   min-height: 64px;
   padding: 0 24px;
-  background: var(--sn-solar);
-  color: var(--sn-ink);
+  background: #1D1D1F;
+  color: #FFFFFF;
   border: none;
-  border-radius: 0;
+  border-radius: 9999px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1476,23 +1442,21 @@ input:disabled {
   font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   transition: background-color var(--duration-snap) var(--ease-editorial),
     transform 100ms var(--ease-editorial);
 }
 
 .sn-triband-cta:hover:not(:disabled) {
-  background: var(--sn-solar-ring);
-}
+  background: #1D1D1F;
+
+  color: #FFFFFF;}
 
 .sn-triband-cta:active:not(:disabled) {
   transform: scale(0.985);
 }
 
-/* ==========================================================================
-   Destructive Confirmation Dialog (16px Soft Radius Strictly for Delete)
-   ========================================================================== */
 .sn-dialog-backdrop {
   position: fixed;
   inset: 0;
@@ -1512,7 +1476,7 @@ input:disabled {
   width: 100%;
   max-width: 440px;
   background: var(--sn-white);
-  border: 1px solid var(--sn-ink);
+  border: 1px solid #E8E8EC;
   border-radius: 16px;
   padding: 28px;
 }
@@ -1538,9 +1502,6 @@ input:disabled {
   flex-wrap: wrap;
 }
 
-/* ==========================================================================
-   Status Toast & Editorial Footer
-   ========================================================================== */
 .sn-toast {
   position: fixed;
   right: 24px;
@@ -1565,9 +1526,10 @@ input:disabled {
   width: 8px;
   height: 8px;
   border-radius: 9999px;
-  background: var(--sn-solar);
+  background: #1D1D1F;
   flex-shrink: 0;
-}
+
+  color: #FFFFFF;}
 
 .sn-footer {
   border-top: 1px solid var(--sn-hairline);
@@ -1592,11 +1554,7 @@ input:disabled {
   font-weight: 500;
 }
 
-/* ==========================================================================
-   Responsive Breakpoints (1080px, 720px, 390px, 360px)
-   ========================================================================== */
-@media (max-width: 1120px) {
-  .sn-workspace {
+@media (max-width: 1120px) {.sn-workspace {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1631,8 +1589,7 @@ input:disabled {
   }
 }
 
-@media (max-width: 760px) {
-  .sn-brand-divider,
+@media (max-width: 760px) {.sn-brand-divider,
   .sn-brand-caption {
     display: none;
   }
@@ -1663,8 +1620,7 @@ input:disabled {
   }
 }
 
-@media (max-width: 480px) {
-  .sn-masthead-inner {
+@media (max-width: 480px) {.sn-masthead-inner {
     padding: 8px 16px;
     gap: 8px;
   }
@@ -1778,8 +1734,7 @@ input:disabled {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
+@media (prefers-reduced-motion: reduce) {html {
     scroll-behavior: auto;
   }
 
@@ -1789,4 +1744,223 @@ input:disabled {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+:root {
+  --sn-solar: #1D1D1F;
+  --sn-solar-ring: #EAEAEF;
+  --sn-white: #FFFFFF;
+  --sn-ink: #1D1D1F;
+  --sn-stone: #EFEFF2;
+  --sn-stone-soft: #F5F5F7;
+  --sn-hairline: #E8E8EC;
+  --sn-muted: #6E6E73;
+  --sn-dark-surface: #2C2C2E;
+  --sn-dark-border: #3A3A3C;
+  --sn-dark-muted: #A1A1A6;
+  --sn-destructive-light: #D92D20;
+  --sn-destructive-noir: #F87171;
+  --sn-status-active: #1D1D1F;
+  --sn-status-settled-light: #1D1D1F;
+  --sn-status-settled-noir: #FFFFFF;
+  --accent-primary: #1D1D1F;
+  --accent-ring: #EAEAEF;
+  --accent-on: #FFFFFF;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-sharp: 16px;
+  --radius-modal: 20px;
+  --radius-sheet-top: 24px 24px 0 0;
+  --radius-pill: 9999px;
+}
+
+html, body {
+  background: #FFFFFF;
+  color: #1D1D1F;
+  font-family: var(--font-ui);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+::selection {
+  background: #1D1D1F;
+  color: #FFFFFF;
+}
+
+[data-surface="noir"],
+[class*="triband-slab"],
+[class*="summary-slab"],
+[class*="noir-header"],
+[class*="noir-rail"],
+[class*="noir-panel"],
+.triband-summary,
+.order-summary-slab,
+.bag-summary-slab,
+.checkout-slab {
+  --sn-solar: #FFFFFF;
+  --sn-solar-ring: #A1A1A6;
+  --accent-primary: #FFFFFF;
+  --sn-status-active: #FFFFFF;
+  --accent-on: #1D1D1F;
+  --surface-bg: #1D1D1F;
+  --surface-fg: #FFFFFF;
+  --surface-muted: #A1A1A6;
+  --surface-border: #3A3A3C;
+}
+
+[data-surface="noir"] [class*="summary-total"],
+[data-surface="noir"] [class*="posture-total"],
+[data-surface="noir"] [class*="slab-total"],
+[data-surface="noir"] [class*="settlement-total"],
+[data-surface="noir"] [class*="watch-delta"],
+[data-surface="noir"] [class*="risk-id"],
+[data-surface="noir"] .rem-id,
+[data-surface="noir"] .partition-kind,
+[data-surface="noir"] .summary-val--solar,
+[data-surface="noir"] .sn-pulse-highlight,
+[class*="triband-slab"] [class*="total"],
+[class*="summary-slab"] [class*="total"],
+[class*="settlement-slab"] [class*="total"],
+.settlement-total-value,
+.settlement-total-v,
+.settlement-total-v .num-sign,
+.summary-val--solar,
+.rem-id,
+.partition-kind,
+#summaryUrgentCount,
+.triband-summary span[style],
+.summary-slab .badge-urgent,
+.urgent-pill {
+  color: #FFFFFF !important;
+}
+
+.restock-btn,
+.sn-stamp.stamp-p1,
+.sn-edge-tag-ink,
+.chip-urgent,
+.status-urgent,
+.urgent-count,
+.badge-solar {
+  background: #1D1D1F !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+[data-surface="noir"] .chip-urgent,
+[data-surface="noir"] .status-urgent,
+[data-surface="noir"] .urgent-count,
+.triband-slab span:not([class*="muted"]):not([class*="label"]) {
+  color: #FFFFFF;
+}
+
+.meta-sep {
+  color: #6E6E73 !important;
+}
+
+.sn-vertical-rl,
+[class*="vertical-tag"],
+[class*="edge-tag"],
+[class*="hero-tag"] {
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 28px !important;
+  border-radius: 9999px !important;
+  background: #F5F5F7 !important;
+  color: #1D1D1F !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  letter-spacing: 0.02em !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+[class*="price-strip"],
+[class*="photo-price"],
+[class*="edge-price"] {
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  top: 12px !important;
+  left: 12px !important;
+  right: auto !important;
+  bottom: auto !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #1D1D1F !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}
+
+[class*="edition-stamp"],
+[class*="hero-edition"],
+.hero-meta-vertical {
+  position: static !important;
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  margin-bottom: 12px !important;
+  display: inline-block !important;
+}
+
+[class*="solar-o"],
+.hero-spine,
+[class*="ring-decor"],
+[class*="decor-ring"],
+[class*="giant-ring"],
+[class*="hero-ring"],
+[class*="plate-ring"],
+[class*="bg-ring"],
+[class*="specimen-ring"],
+.sn-ring,
+.solar-ring,
+.ring-motif,
+.rings-backdrop {
+  display: none !important;
+}
+
+[data-surface="solar"],
+[data-surface="stone"] {
+  --surface-bg: #F5F5F7 !important;
+  --surface-fg: #1D1D1F !important;
+  --surface-muted: #6E6E73 !important;
+  --surface-border: #E8E8EC !important;
+  background-color: #F5F5F7 !important;
+  color: #1D1D1F !important;
+}
+
+.btn,
+[class*="btn-"],
+button[type="submit"] {
+  border-radius: 9999px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-radius: 12px;
+  border-color: #E8E8EC;
+  background-color: #F5F5F7;
+  color: #1D1D1F;
+}
+
+[data-surface="noir"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-surface="noir"] select,
+[data-surface="noir"] textarea,
+.triband-slab input,
+.triband-slab select,
+.triband-slab textarea {
+  background-color: #2C2C2E;
+  border-color: #3A3A3C;
+  color: #FFFFFF;
+}
+
+img {
+  border-radius: 16px;
 }

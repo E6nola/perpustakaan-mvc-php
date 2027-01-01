@@ -383,9 +383,9 @@
     const step = maxVal > 10 ? 4 : 2;
     for (let g = 0; g <= maxVal; g += step) {
       const y = padT + plotH - (g / maxVal) * plotH;
-      const strokeColor = g === 0 ? "#0A0A0A" : "#C6C8C2";
+      const strokeColor = g === 0 ? "#1D1D1F" : "#E8E8EC";
       markup += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${strokeColor}" stroke-width="1" />`;
-      markup += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="Jost, sans-serif" font-size="11" fill="#636560">${g}</text>`;
+      markup += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E6E73">${g}</text>`;
     }
 
     days.forEach((day, i) => {
@@ -395,13 +395,13 @@
       const bY = padT + plotH - bH;
       const rY = padT + plotH - rH;
       markup += `
-        <rect x="${(cx - 16).toFixed(1)}" y="${bY.toFixed(1)}" width="14" height="${bH.toFixed(1)}" fill="#0A0A0A">
+        <rect x="${(cx - 16).toFixed(1)}" y="${bY.toFixed(1)}" width="14" height="${bH.toFixed(1)}" fill="#1D1D1F">
           <title>${day}: ${baseBorrow[i]} dipinjam</title>
         </rect>
-        <rect x="${(cx + 2).toFixed(1)}" y="${rY.toFixed(1)}" width="14" height="${rH.toFixed(1)}" fill="#F8D028" stroke="#0A0A0A" stroke-width="1">
+        <rect x="${(cx + 2).toFixed(1)}" y="${rY.toFixed(1)}" width="14" height="${rH.toFixed(1)}" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="1">
           <title>${day}: ${baseReturn[i]} dikembalikan</title>
         </rect>
-        <text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" font-weight="500" letter-spacing="0.08em" fill="#0A0A0A">${day.toUpperCase()}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="500" letter-spacing="0.08em" fill="#1D1D1F">${day.toUpperCase()}</text>
       `;
     });
 
@@ -554,7 +554,7 @@
     if (filtered.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="8" style="text-align:center;padding:36px 16px;color:#636560;">
+          <td colspan="8" style="text-align:center;padding:36px 16px;color:#6E6E73;">
             Tidak ada transaksi sirkulasi pada filter status ini.
           </td>
         </tr>
@@ -628,7 +628,7 @@
     if (list.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="7" style="text-align:center;padding:36px 16px;color:#636560;">
+          <td colspan="7" style="text-align:center;padding:36px 16px;color:#6E6E73;">
             Tidak ada anggota yang sesuai dengan kata kunci pencarian.
           </td>
         </tr>
